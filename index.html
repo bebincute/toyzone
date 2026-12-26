@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToyZoon - Mô hình &amp; Đồ chơi | MĐ16</title>
+  <link href="style/defual.css" type="text/css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="scipts/taitrang.js" type="text/javascript" defer></script>
+</head>
+<body>
+  <div class="top-bar">
+    MIỄN PHÍ VẬN CHUYỂN cho đơn từ 500.000₫ | Hotline: 0909 123 456 | ToyZoon
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" data-nav="home">
+        <!-- Logo Photoshop: image/logo-toyzoon.png -->
+        <img src="image/logo-toyzoon.png" alt="Logo ToyZoon" style="height:36px;vertical-align:middle;margin-right:8px;" onerror="this.style.display='none'">
+        <span class="logo-toy">TOY</span><span class="logo-zoon">ZOON</span>
+      </a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm Gunpla, MG, RG, Action Figure, Bandai...">
+        <button type="button" id="searchBtn">Tìm kiếm</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="#login" class="header-link" data-nav="auth">Đăng nhập / Đăng ký</a>
+        <button type="button" class="cart-btn" id="openCartBtn">
+          Giỏ hàng (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="active" data-nav="home">Trang chủ</a>
+        <a href="#about" data-nav="about">Giới thiệu</a>
+        <a href="#products" data-nav="products">Danh mục sản phẩm</a>
+        <a href="#auth" data-nav="auth">Đăng ký &amp; Đăng nhập</a>
+        <a href="#contact" data-nav="contact">Liên hệ</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="breadcrumb">
+    <div class="container">
+      <span>ToyZoon</span> / <span id="breadcrumbCurrent">Trang chủ &amp; Sản phẩm</span>
+    </div>
+  </div>
+
+  <main class="container main-layout">
+    <aside class="sidebar">
+      <div class="filter-box">
+        <h3>Danh mục sản phẩm</h3>
+        <ul class="filter-list">
+          <li><label><input type="radio" name="category" value="all" checked> Tất cả sản phẩm</label></li>
+          <li><label><input type="radio" name="category" value="gunpla"> Mô hình Gunpla (Bandai)</label></li>
+          <li><label><input type="radio" name="category" value="third-party"> Mô hình Hãng thứ 3</label></li>
+          <li><label><input type="radio" name="category" value="figure"> Action Figure 1/12</label></li>
+          <li><label><input type="radio" name="category" value="tool"> Dụng cụ &amp; Phụ kiện</label></li>
+        </ul>
+      </div>
+
+      <div class="filter-box">
+        <h3>Mức giá</h3>
+        <ul class="filter-list">
+          <li><label><input type="radio" name="price" value="all" checked> Tất cả mức giá</label></li>
+          <li><label><input type="radio" name="price" value="under500"> Dưới 500.000₫</label></li>
+          <li><label><input type="radio" name="price" value="500to1500"> 500.000₫ - 1.500.000₫</label></li>
+          <li><label><input type="radio" name="price" value="over1500"> Trên 1.500.000₫</label></li>
+        </ul>
+      </div>
+
+      <div class="filter-box">
+        <h3>Tỉ lệ / Grade</h3>
+        <div class="tag-group">
+          <button type="button" class="tag-btn" data-search="HG">HG</button>
+          <button type="button" class="tag-btn" data-search="RG">RG</button>
+          <button type="button" class="tag-btn" data-search="MG">MG</button>
+          <button type="button" class="tag-btn" data-search="1/12">1/12</button>
+          <button type="button" class="tag-btn" data-search="Kìm">Dụng cụ</button>
+        </div>
+      </div>
+
+      <button type="button" class="reset-btn" id="resetFilterBtn">Xóa tất cả bộ lọc</button>
+    </aside>
+
+    <section class="content">
+      <!-- KHU VỰC TRANG CHỦ + DANH MỤC -->
+      <div id="sec-home" class="page-sec">
+        <div class="banner-strip banner-media">
+          <!-- Banner Photoshop: image/banner-toyzoon.jpg -->
+          <img src="image/banner-toyzoon.jpg" alt="Banner ToyZoon Photoshop" class="banner-img" onerror="this.style.display='none'">
+          <div class="banner-text">
+            <h1>ToyZoon - Thế giới mô hình chính hãng</h1>
+            <p>Gunpla Bandai, Hãng thứ 3, Action Figure 1/12 &amp; dụng cụ lắp ráp.</p>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <h2>Video giới thiệu &amp; unboxing</h2>
+          <div class="video-frame">
+            <video controls preload="metadata" poster="image/video-poster.jpg">
+              <source src="image/intro-toyzoon.mp4" type="video/mp4">
+              Trình duyệt không hỗ trợ video HTML5.
+            </video>
+          </div>
+        </div>
+
+        <div id="sec-products">
+          <div class="toolbar">
+            <span class="result-text">Hiển thị <strong id="productCount">0</strong> sản phẩm</span>
+            <div class="sort-box">
+              <label for="sortSelect">Sắp xếp:</label>
+              <select id="sortSelect">
+                <option value="default">Mặc định</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+                <option value="name-asc">Tên: A - Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+
+      <!-- GIỚI THIỆU -->
+      <div id="sec-about" class="page-sec" style="display:none;background:#fff;padding:20px;border-radius:8px;border:1px solid #e5e7eb;">
+        <h2>Giới thiệu ToyZoon</h2>
+        <p style="margin-top:8px;">Cửa hàng chuyên mô hình lắp ráp Gunpla, Hãng thứ 3 và Action Figure 1/12, đóng gói chống sốc trước khi giao.</p>
+      </div>
+
+      <!-- ĐĂNG KÝ & ĐĂNG NHẬP -->
+      <div id="sec-auth" class="page-sec" style="display:none;background:#fff;padding:20px;border-radius:8px;border:1px solid #e5e7eb;">
+        <h2>Đăng ký tài khoản</h2>
+        <form id="registerForm" novalidate style="margin-top:12px;display:flex;flex-direction:column;gap:10px;max-width:460px;">
+          <input type="text" id="regName" placeholder="Họ và tên" style="padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+          <input type="email" id="regEmail" placeholder="Email" style="padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+          <input type="password" id="regPass" placeholder="Mật khẩu (>= 6 ký tự)" style="padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+          <button type="submit" class="checkout-btn">Đăng ký</button>
+          <p id="regMsg" style="font-weight:600;"></p>
+        </form>
+
+        <hr style="margin:20px 0;border:none;border-top:1px solid #e5e7eb;">
+
+        <h2>Đăng nhập</h2>
+        <form id="loginForm" novalidate style="margin-top:12px;display:flex;flex-direction:column;gap:10px;max-width:460px;">
+          <input type="email" id="loginEmail" placeholder="Email" style="padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+          <input type="password" id="loginPass" placeholder="Mật khẩu" style="padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+          <button type="submit" class="cart-btn">Đăng nhập</button>
+          <p id="loginMsg" style="font-weight:600;"></p>
+        </form>
+      </div>
+
+      <!-- LIÊN HỆ -->
+      <div id="sec-contact" class="page-sec" style="display:none;background:#fff;padding:20px;border-radius:8px;border:1px solid #e5e7eb;">
+        <h2>Liên hệ ToyZoon</h2>
+        <p style="margin-top:6px;">Hotline: 0909 123 456 | Email: support@toyzoon.vn</p>
+        <form id="contactForm" novalidate style="margin-top:12px;display:flex;flex-direction:column;gap:10px;max-width:460px;">
+          <input type="text" id="contactName" placeholder="Tên của bạn" style="padding:10px;border:1px solid #d1d5db;border-radius:6px;">
+          <textarea id="contactMsg" rows="4" placeholder="Nội dung cần hỗ trợ..." style="padding:10px;border:1px solid #d1d5db;border-radius:6px;"></textarea>
+          <button type="submit" class="checkout-btn">Gửi liên hệ</button>
+          <p id="contactStatus" style="font-weight:600;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Chi tiết sản phẩm -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal modal-detail">
+      <div class="modal-header">
+        <h2 id="detailTitle">Chi tiết sản phẩm</h2>
+        <button type="button" class="close-btn" id="closeDetailBtn">&times;</button>
+      </div>
+      <div class="modal-body detail-body">
+        <div class="detail-grid">
+          <div class="detail-img-box">
+            <img id="detailImg" src="image/sp-placeholder.jpg" alt="Ảnh chi tiết sản phẩm">
+          </div>
+          <div class="detail-info">
+            <div class="product-brand" id="detailBrand"></div>
+            <h3 id="detailName"></h3>
+            <div class="product-price">
+              <span class="price-current" id="detailPrice"></span>
+              <span class="price-old" id="detailOldPrice"></span>
+            </div>
+            <p class="detail-desc" id="detailDesc"></p>
+            <ul class="detail-specs" id="detailSpecs"></ul>
+            <div class="detail-qty-row">
+              <label for="detailQty">Số lượng:</label>
+              <input type="number" id="detailQty" min="1" max="20" value="1">
+            </div>
+            <button type="button" class="checkout-btn" id="detailAddCartBtn">Thêm vào giỏ hàng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Giỏ hàng -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Giỏ hàng ToyZoon</h2>
+        <button type="button" class="close-btn" id="closeCartBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="cartItems">
+        <p class="empty-cart">Giỏ hàng của bạn đang trống.</p>
+      </div>
+      <div class="modal-footer">
+        <div class="cart-total">
+          <span>Tổng cộng:</span>
+          <strong id="cartTotal">0₫</strong>
+        </div>
+        <button type="button" class="checkout-btn" id="checkoutBtn">Đặt hàng ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>TOYZOON</h3>
+        <p>Cửa hàng mô hình lắp ráp Gunpla, Model Kit và Action Figure.</p>
+      </div>
+      <div>
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#about" data-nav="about">Giới thiệu</a></li>
+          <li><a href="#auth" data-nav="auth">Đăng ký / Đăng nhập</a></li>
+          <li><a href="#contact" data-nav="contact">Liên hệ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ToyZoon Store - MĐ16 Thiết kế Web.</div>
+  </footer>
+</body>
+</html>
